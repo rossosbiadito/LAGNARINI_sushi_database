@@ -11,20 +11,70 @@ public class Main {
             System.exit(-1);
         }
 
-        Scanner scanner = new Scanner(System.in);
-        System.out.println("Inserisci il nome del piatto da inserire: ");
-        String nomePiatto = scanner.nextLine();
-        System.out.println("Inserisci il prezzo del piatto da inserire: ");
-        float prezzo = scanner.nextFloat();
-        scanner.nextLine();
-        System.out.println("Inserisci la quantità del piatto da inserire: ");
-        int quantita = scanner.nextInt();
-        scanner.nextLine();
+        Scanner input = new Scanner(System.in);
+        int scelta;
 
-        if(db.insert(nomePiatto, prezzo, quantita))
-            System.out.println("Piatto inserito con successo");
+        do {
+            System.out.println("\n--- MENU ---");
+            System.out.println("1. Inserisci un piatto");
+            System.out.println("2. Visualizza tutti i piatti");
+            System.out.println("3. Modifica un piatto");
+            System.out.println("4. Elimina un piatto");
+            System.out.println("0. Esci");
+            System.out.print("Scelta: ");
+            scelta = input.nextInt();
+            input.nextLine(); // pulizia buffer
 
-        System.out.println(db.selectAll());
+            switch (scelta) {
+                case 1:
+                    System.out.print("Nome piatto: ");
+                    String nome = input.nextLine();
+                    System.out.print("Prezzo: ");
+                    float prezzo = input.nextFloat();
+                    System.out.print("Quantità: ");
+                    int qta = input.nextInt();
+                    if (db.insert(nome, prezzo, qta))
+                        System.out.println("Piatto inserito con successo!");
+                    break;
+
+                case 2:
+                    System.out.println(db.selectAll());
+                    break;
+
+                case 3:
+                    System.out.print("ID del piatto da modificare: ");
+                    int id = input.nextInt();
+                    input.nextLine();
+                    System.out.print("Nuovo nome: ");
+                    String nuovoNome = input.nextLine();
+                    System.out.print("Nuovo prezzo: ");
+                    float nuovoPrezzo = input.nextFloat();
+                    System.out.print("Nuova quantità: ");
+                    int nuovaQta = input.nextInt();
+                    if (db.update(id, nuovoNome, nuovoPrezzo, nuovaQta))
+                        System.out.println("Piatto aggiornato con successo!");
+                    else
+                        System.out.println("ID non trovato.");
+                    break;
+
+                case 4:
+                    System.out.print("ID del piatto da eliminare: ");
+                    int idDel = input.nextInt();
+                    if (db.delete(idDel))
+                        System.out.println("Piatto eliminato!");
+                    else
+                        System.out.println("ID non trovato.");
+                    break;
+
+                case 0:
+                    System.out.println("Uscita dal programma...");
+                    break;
+
+                default:
+                    System.out.println("Scelta non valida!");
+            }
+
+        } while (scelta != 0);
 
 
     }
